@@ -1,0 +1,53 @@
+﻿@{
+    Layout = null;
+}
+
+
+@model FinalCalisma.Models.User
+
+<style>
+    body {
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial;
+    }
+
+    .kutu {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 350px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="kutu">
+    <h4 style="text-align:center">Giriş Yap</h4>
+    <form asp-action="Index" method="post">
+        Kullanıcı Adı: <input asp-for="Username" />
+        Şifre: <input asp-for="Password" type="password" />
+        <div style="color:red">@ViewBag.Mesaj</div>
+        <button type="submit">Giriş Yap</button>
+    </form>
+</div>

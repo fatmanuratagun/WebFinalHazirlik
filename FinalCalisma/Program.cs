@@ -1,0 +1,48 @@
+using Microsoft.AspNetCore.Authentication.Cookies;// Sayfanýn en üstüne bunu eklemeyi unutma
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+///burayý yazdýk
+
+// builder.Build() satýrýndan ÖNCE burayý ekle:
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).
+        AddCookie(
+                x =>
+                {
+                    x.Cookie.Name = "NETCORE.Auth";
+                    x.LoginPath = "/Login/Index";
+                    x.AccessDeniedPath = "/AccesDenied/Index"; // Yetkisiz giriþ sayfasý
+                }
+                );
+
+///bura ile
+
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+
+app.UseAuthentication(); // BUNU SEN EKLEYECEKSÝN (Mutlaka Authorization'dan önce olmalý)
+
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Login}/{action=Index}/{id?}");
+
+app.Run();
